@@ -276,3 +276,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     })();
  });
+// =========================================
+// BACKGROUND MUSIC
+// =========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+    const music = document.getElementById("backgroundMusic");
+    const musicToggle = document.getElementById("musicToggle");
+
+    if (!music || !musicToggle) return;
+
+    musicToggle.addEventListener("click", async function () {
+        if (music.paused) {
+            try {
+                await music.play();
+                musicToggle.textContent = "♫ Pause Music";
+            } catch (error) {
+                console.error("Music playback failed:", error);
+            }
+        } else {
+            music.pause();
+            musicToggle.textContent = "♫ Play Music";
+        }
+    });
+});

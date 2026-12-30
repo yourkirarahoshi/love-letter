@@ -706,3 +706,33 @@ body {
     max-height: 420px;
     object-fit: cover;
 }
+/* Music Toggle Button */
+
+.music-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+
+    padding: 12px 20px;
+
+    border: 1px solid #E8B8C9;
+    border-radius: 30px;
+
+    background: #FFF0F5;
+    color: #9B526E;
+
+    font-family: "Newsreader", serif;
+    font-size: 15px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(80, 40, 55, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+.music-toggle:hover {
+    background: #FAD2E0;
+    transform: translateY(-3px);
+}

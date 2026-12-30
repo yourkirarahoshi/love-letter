@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="style.css">
 
   <!-- Tailwind CSS -->
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
+
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
   <!-- Google Fonts -->
@@ -258,7 +259,7 @@
           </div>
 
           <p class="font-body text-body-lg text-light-on-surface text-pretty">
-              sorry we couldn't celebrate and be with each other right now...
+            THANK YOU FOR BEING MY NUMBER ONE FAVORITE PERSON
             </p>
           <footer class="tilt-depth-md mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex items-end justify-between gap-gutter-md">
 
@@ -279,6 +280,14 @@
 
     </main>
   </div>
+  <!-- Background Music -->
+  <audio id="backgroundMusic" loop>
+      <source src="./music/music1.mp3" type="audio/mp3">
+  </audio>
 
+  <!-- Music Toggle Button -->
+  <button id="musicToggle" class="music-toggle" type="button">
+      ♫ Play Music
+  </button>
 </body>
 </html>

@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>A Letter For You — Mulberry &amp; Linen</title>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tailwind CSS -->
+  <script src="script.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+
+<body class="bg-light-surface text-light-on-surface antialiased overflow-x-hidden relative">
+
+  <!-- Ambient Background -->
+  <div class="romantic-glow fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- Falling Petals -->
+  <div id="petalLayer" class="stage-3d fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div>
+
+  <div class="relative z-10 min-h-[1024px] flex flex-col justify-center px-page-margin py-gutter-xl max-w-5xl mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <main class="flex-1 flex flex-col items-center justify-center py-gutter-xl">
+
+      <!-- Envelope Stage -->
+      <section id="envelopeStage" class="envelope-stage w-full flex flex-col items-center gap-gutter-xl" data-state="closed" aria-label="Sealed love letter">
+
+        <div class="text-center flex flex-col items-center gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            A love letter for you
+          </h1>
+        </div>
+
+        <!-- Envelope -->
+        <div class="w-full flex flex-col items-center gap-gutter-xl stage-3d">
+
+          <div id="envelopeTrigger"
+               role="button"
+               tabindex="0"
+               aria-label="Click envelope to break the wax seal and open the love letter"
+               class="tilt-card relative w-full max-w-md cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm my-gutter-md">
+
+            <!-- Top Left Tulip -->
+            <svg class="tulip-sway-a pointer-events-none absolute -top-12 -left-10 w-24 h-28 z-0" viewBox="0 0 100 120" aria-hidden="true">
+              <path d="M52 118 C48 88 45 68 48 44" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M48 92 C32 82 26 66 36 56 C44 66 48 78 48 92Z" fill="#7D9E79"/>
+              <path d="M48 52 C32 48 28 24 40 14 C46 22 48 34 48 52Z" fill="#FAD2E0"/>
+              <path d="M48 52 C64 48 68 24 56 14 C50 22 48 34 48 52Z" fill="#F7BED3"/>
+              <path d="M48 54 C38 44 38 18 48 10 C58 18 58 44 48 54Z" fill="#F29FBE"/>
+            </svg>
+
+            <!-- Top Right Tulip -->
+            <svg class="tulip-sway-b pointer-events-none absolute -top-14 -right-8 w-24 h-28 z-0" viewBox="0 0 100 120" aria-hidden="true">
+              <path d="M48 118 C52 88 55 68 50 42" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M52 88 C68 78 72 62 62 52 C54 62 52 76 52 88Z" fill="#7D9E79"/>
+              <path d="M50 50 C34 46 30 22 42 12 C48 20 50 32 50 50Z" fill="#F7BED3"/>
+              <path d="M50 50 C66 46 70 22 58 12 C52 20 50 32 50 50Z" fill="#FAD2E0"/>
+              <path d="M50 52 C40 42 40 16 50 8 C60 16 60 42 50 52Z" fill="#F29FBE"/>
+            </svg>
+
+            <!-- Left Tulip -->
+            <svg class="tulip-sway-b pointer-events-none hidden sm:block absolute top-14 -left-16 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+              <path d="M60 116 C52 86 44 68 42 44" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M50 88 C32 82 26 68 34 58 C44 66 48 76 50 88Z" fill="#7D9E79"/>
+              <path d="M42 50 C26 48 22 24 34 14 C40 22 42 34 42 50Z" fill="#FAD2E0"/>
+              <path d="M42 50 C58 46 62 22 50 14 C44 22 42 34 42 50Z" fill="#F7BED3"/>
+              <path d="M42 52 C32 42 32 16 42 8 C52 16 52 42 42 52Z" fill="#F29FBE"/>
+            </svg>
+
+            <!-- Right Tulip -->
+            <svg class="tulip-sway-a pointer-events-none hidden sm:block absolute top-16 -right-16 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+              <path d="M40 116 C48 86 56 68 58 44" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M50 88 C68 82 74 68 66 58 C56 66 52 76 50 88Z" fill="#7D9E79"/>
+              <path d="M58 50 C42 46 38 22 50 14 C56 22 58 34 58 50Z" fill="#F7BED3"/>
+              <path d="M58 50 C74 48 78 24 66 14 C60 22 58 34 58 50Z" fill="#FAD2E0"/>
+              <path d="M58 52 C48 42 48 16 58 8 C68 16 68 42 58 52Z" fill="#F29FBE"/>
+            </svg>
+
+            <!-- Bottom Tulips -->
+            <svg class="tulip-sway-a pointer-events-none absolute -bottom-10 -left-10 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+              <path d="M54 116 C50 88 46 70 46 46" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M48 92 C64 84 70 70 60 60 C52 68 48 80 48 92Z" fill="#7D9E79"/>
+              <path d="M46 52 C30 48 26 24 38 14 C44 22 46 34 46 52Z" fill="#FAD2E0"/>
+              <path d="M46 52 C62 48 66 24 54 14 C48 22 46 34 46 52Z" fill="#F7BED3"/>
+              <path d="M46 54 C36 44 36 18 46 10 C56 18 56 44 46 54Z" fill="#F29FBE"/>
+            </svg>
+
+            <svg class="tulip-sway-b pointer-events-none absolute -bottom-10 -right-10 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+              <path d="M46 116 C50 88 54 70 54 46" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M52 92 C36 84 30 70 40 60 C48 68 52 80 52 92Z" fill="#7D9E79"/>
+              <path d="M54 52 C38 48 34 24 46 14 C52 22 54 34 54 52Z" fill="#F7BED3"/>
+              <path d="M54 52 C70 48 74 24 62 14 C56 22 54 34 54 52Z" fill="#FAD2E0"/>
+              <path d="M54 54 C44 44 44 18 54 10 C64 18 64 44 54 54Z" fill="#F29FBE"/>
+            </svg>
+
+            <!-- Envelope Body -->
+            <div class="preserve-3d relative z-10 bg-light-surface-container-low border border-light-outline-variant rounded-sm shadow-xl overflow-hidden">
+
+              <div class="letter-peek opacity-0 absolute inset-x-6 top-4 h-28 bg-light-surface border border-light-outline-variant rounded-xs shadow-sm pointer-events-none"></div>
+
+              <div class="preserve-3d relative pt-24 pb-12 px-gutter-xl flex flex-col items-center justify-center min-h-[268px]">
+
+                <!-- Envelope Lines -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none text-light-outline-variant" viewBox="0 0 400 268" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1="0" y1="268" x2="200" y2="124" stroke="currentColor" stroke-width="1"/>
+                  <line x1="400" y1="268" x2="200" y2="124" stroke="currentColor" stroke-width="1"/>
+                </svg>
+
+                <!-- Envelope Flap -->
+                <div class="envelope-flap absolute top-0 inset-x-0 h-36 z-10 pointer-events-none">
+                  <svg class="w-full h-full drop-shadow-sm" viewBox="0 0 400 144" preserveAspectRatio="none" aria-hidden="true">
+                    <polygon points="0,0 400,0 200,136" class="fill-light-surface-container-low stroke-light-outline-variant" stroke-width="1"/>
+                  </svg>
+                </div>
+
+                <!-- Wax Seal -->
+                <div class="wax-seal relative z-20 -mt-10 w-16 h-16 rounded-full bg-light-secondary-container text-light-on-primary shadow-lg flex items-center justify-center border-2 border-light-outline-variant">
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+                </div>
+
+                <!-- Envelope Label -->
+                <div class="tilt-depth-sm relative z-10 mt-gutter-lg text-center flex flex-col items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">for my baby</span>
+                  <p class="font-title italic text-title-md text-light-on-surface">Click to break the seal</p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Letter Stage -->
+      <section id="letterStage" class="stage-3d w-full max-w-2xl flex flex-col items-center gap-gutter-xl" hidden aria-label="Unfolded love letter">
+
+        <article id="letterSheet"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Click letter to fold and close it"
+                 data-visible="false"
+                 class="letter-sheet tilt-card relative w-full cursor-pointer bg-light-surface-container-low border border-light-outline-variant rounded-sm shadow-2xl px-gutter-xl py-section md:px-14 my-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">
+
+          <!-- Inner Frame -->
+          <div class="pointer-events-none absolute inset-3 border border-light-outline-variant/50 rounded-xs" aria-hidden="true"></div>
+
+          <!-- Top Tulips -->
+          <svg class="tulip-sway-a pointer-events-none absolute -top-12 -left-10 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+            <path d="M52 118 C48 88 45 68 48 44" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M48 92 C32 82 26 66 36 56 C44 66 48 78 48 92Z" fill="#7D9E79"/>
+            <path d="M48 52 C32 48 28 24 40 14 C46 22 48 34 48 52Z" fill="#FAD2E0"/>
+            <path d="M48 52 C64 48 68 24 56 14 C50 22 48 34 48 52Z" fill="#F7BED3"/>
+            <path d="M48 54 C38 44 38 18 48 10 C58 18 58 44 48 54Z" fill="#F29FBE"/>
+          </svg>
+
+          <svg class="tulip-sway-b pointer-events-none absolute -top-14 -right-10 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+            <path d="M48 118 C52 88 55 68 50 42" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M52 88 C68 78 72 62 62 52 C54 62 52 76 52 88Z" fill="#7D9E79"/>
+            <path d="M50 50 C34 46 30 22 42 12 C48 20 50 32 50 50Z" fill="#F7BED3"/>
+            <path d="M50 50 C66 46 70 22 58 12 C52 20 50 32 50 50Z" fill="#FAD2E0"/>
+            <path d="M50 52 C40 42 40 16 50 8 C60 16 60 42 50 52Z" fill="#F29FBE"/>
+          </svg>
+
+          <!-- Side Tulips -->
+          <svg class="tulip-sway-b pointer-events-none hidden sm:block absolute top-1/3 -left-16 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+            <path d="M60 116 C52 86 44 68 42 44" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M50 88 C32 82 26 68 34 58 C44 66 48 76 50 88Z" fill="#7D9E79"/>
+            <path d="M42 50 C26 48 22 24 34 14 C40 22 42 34 42 50Z" fill="#FAD2E0"/>
+            <path d="M42 50 C58 46 62 22 50 14 C44 22 42 34 42 50Z" fill="#F7BED3"/>
+            <path d="M42 52 C32 42 32 16 42 8 C52 16 52 42 42 52Z" fill="#F29FBE"/>
+          </svg>
+
+          <svg class="tulip-sway-a pointer-events-none hidden sm:block absolute top-1/3 -right-16 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+            <path d="M40 116 C48 86 56 68 58 44" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M50 88 C68 82 74 68 66 58 C56 66 52 76 50 88Z" fill="#7D9E79"/>
+            <path d="M58 50 C42 46 38 22 50 14 C56 22 58 34 58 50Z" fill="#F7BED3"/>
+            <path d="M58 50 C74 48 78 24 66 14 C60 22 58 34 58 50Z" fill="#FAD2E0"/>
+            <path d="M58 52 C48 42 48 16 58 8 C68 16 68 42 58 52Z" fill="#F29FBE"/>
+          </svg>
+
+          <!-- Bottom Tulips -->
+          <svg class="tulip-sway-a pointer-events-none absolute -bottom-10 -left-10 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+            <path d="M54 116 C50 88 46 70 46 46" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M48 92 C64 84 70 70 60 60 C52 68 48 80 48 92Z" fill="#7D9E79"/>
+            <path d="M46 52 C30 48 26 24 38 14 C44 22 46 34 46 52Z" fill="#FAD2E0"/>
+            <path d="M46 52 C62 48 66 24 54 14 C48 22 46 34 46 52Z" fill="#F7BED3"/>
+            <path d="M46 54 C36 44 36 18 46 10 C56 18 56 44 46 54Z" fill="#F29FBE"/>
+          </svg>
+
+          <svg class="tulip-sway-b pointer-events-none absolute -bottom-10 -right-10 w-24 h-28 z-20" viewBox="0 0 100 120" aria-hidden="true">
+            <path d="M46 116 C50 88 54 70 54 46" stroke="#6E8F6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M52 92 C36 84 30 70 40 60 C48 68 52 80 52 92Z" fill="#7D9E79"/>
+            <path d="M54 52 C38 48 34 24 46 14 C52 22 54 34 54 52Z" fill="#F7BED3"/>
+            <path d="M54 52 C70 48 74 24 62 14 C56 22 54 34 54 52Z" fill="#FAD2E0"/>
+            <path d="M54 54 C44 44 44 18 54 10 C64 18 64 44 54 54Z" fill="#F29FBE"/>
+          </svg>
+
+          <!-- Cursor Sheen -->
+          <div id="letterSheen" class="pointer-events-none absolute inset-0 rounded-sm opacity-0 transition-opacity duration-state-change" aria-hidden="true"></div>
+
+          <!-- Letter Header -->
+          <header class="tilt-depth-sm relative flex items-baseline justify-between border-b border-light-outline-variant pb-gutter-md mb-gutter-xl">
+            <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider">Happy 2nd Monthsary!</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">DEC 31 · 2026</span>
+          </header>
+
+          <!-- Salutation -->
+          <h2 class="tilt-depth-md font-display text-display-lg-mobile md:text-display-lg text-light-on-surface mb-gutter-lg">
+            My dearest baby,
+          </h2>
+
+          <!-- Letter Content -->
+          <div class="tilt-depth-sm flex flex-col gap-gutter-lg max-w-prose">
+
+            <p class="font-body text-body-lg text-light-on-surface text-pretty">
+              Even if this chickenpox gets in our way, baby, remember this, hindi n'ya parin mapipigilan pagmamahalan natin.
+            </p>
+
+            <p class="font-body text-body-lg text-light-on-surface text-pretty">
+              I will come back to you soon, baby. Kaya wag malungkot yung baby ko na 'yan ha? Alam kong miss na miss na ako ng baby na'yan kasi baby pa. And sobrang ayaw ko malungkot ung baby nayan kaya baby, pwede po ikaw bumisita for our Monthsary!
+            </p>
+
+            <p class="font-body text-body-lg text-light-on-surface text-pretty">
+              Kung magkakabulutong ka talaga, aalagaan nalang kita baby araw-araw, gagawin ko yung best ko para ma-baby kita at maalagaan. Pagluluto kita, paliliguan, papakainin, bibihisan, pagsisilbihan. Mahal na mahal kita baby!
+            </p>
+
+            <p class="font-body text-body-lg text-light-on-surface text-pretty">
+              Pansamantala baby, 'eto lang po muna ang mabibigay ko sayo, pero pangako, kapag gumaling ako baby, i will make bawi sa'yo baby. Mahal na mahal kita! 2 months na tayo pero it feels like 2 years na kasi parang 2 years na kitang mahal na mahal eh hahahaha. 
+            </p>
+
+            <p class="font-body text-body-lg text-light-on-surface text-pretty">
+              Thank you so much for staying by my side palagi baby, thank you for making me smile everyday, thank you for being my source of inspiration, motivation, and strenght sa buhay. It's all you baby. It's all because of my baby baby girl. Sobrang na a-appreciate ko baby lahat ng love na binibigay mo, yung mga small things na ginagawa mo, yung mga small things na nanonotice mo sa'kin. Ang swerte ko dahil nakakita ako ng girlfriend at asawa na sobrang clingy at mapagmahal. I love you baby! pag magkasama na ulit tayo jan araw-araw kitang bubuhatin, s-skincare, m-massage, at k-kiss ng sobrang dami! I can't wait to be with you again baby! I LOVE YOU 1 MILLION
+            </p>
+
+          </div>
+
+          <!-- Sign Off -->
+
+          <!-- Picture at the Bottom of the Letter -->
+          <div class="letter-picture tilt-depth-sm">
+              <img
+                  src="./photos/photo1.jpg"
+                  alt="photo of me na may bulutong hahaha"
+              >
+          </div>
+
+          <p class="font-body text-body-lg text-light-on-surface text-pretty">
+              sorry we couldn't celebrate and be with each other right now...
+            </p>
+          <footer class="tilt-depth-md mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex items-end justify-between gap-gutter-md">
+
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-body italic text-body-lg text-light-on-surface-variant">
+                Always yours, Aaron
+              </p>
+            </div>
+
+            <div class="w-11 h-11 rounded-full bg-light-surface-variant text-accent border border-light-outline-variant flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;">favorite</span>
+            </div>
+
+          </footer>
+
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

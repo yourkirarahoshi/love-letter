@@ -1,0 +1,708 @@
+
+/* =========================================
+   A LETTER FOR YOU
+   Complete CSS
+========================================= */
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #FFF8F9;
+    color: #1F1A1D;
+    font-family: "Newsreader", serif;
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+/* =========================================
+   2. CUSTOM COLOR FALLBACKS
+========================================= */
+
+.bg-light-surface {
+    background-color: #FFF8F9;
+}
+
+.bg-light-surface-container-low {
+    background-color: #FCF1F4;
+}
+
+.bg-light-surface-variant {
+    background-color: #F9DBE2;
+}
+
+.bg-light-secondary-container {
+    background-color: #FF9FC4;
+}
+
+.text-light-on-surface {
+    color: #1F1A1D;
+}
+
+.text-light-on-surface-variant {
+    color: #564147;
+}
+
+.text-light-on-primary {
+    color: #FFFFFF;
+}
+
+.text-light-tertiary {
+    color: #7D3E52;
+}
+
+.text-accent {
+    color: #D97A9D;
+}
+
+.border-light-outline-variant {
+    border-color: #DCBFC6;
+}
+
+.fill-light-surface-container-low {
+    fill: #FCF1F4;
+}
+
+.stroke-light-outline-variant {
+    stroke: #DCBFC6;
+}
+
+/* =========================================
+   3. CUSTOM SPACING
+========================================= */
+
+.px-page-margin {
+    padding-left: clamp(20px, 5vw, 64px);
+    padding-right: clamp(20px, 5vw, 64px);
+}
+
+.py-gutter-xl {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.gap-gutter-xl {
+    gap: 48px;
+}
+
+.gap-gutter-lg {
+    gap: 24px;
+}
+
+.gap-gutter-md {
+    gap: 16px;
+}
+
+.gap-gutter-xs {
+    gap: 4px;
+}
+
+.px-gutter-xl {
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.pt-gutter-md {
+    padding-top: 16px;
+}
+
+.pb-gutter-md {
+    padding-bottom: 16px;
+}
+
+.mt-gutter-md {
+    margin-top: 16px;
+}
+
+.mt-gutter-lg {
+    margin-top: 24px;
+}
+
+.mt-gutter-xl {
+    margin-top: 48px;
+}
+
+.mb-gutter-lg {
+    margin-bottom: 24px;
+}
+
+.mb-gutter-xl {
+    margin-bottom: 48px;
+}
+
+.pt-gutter-lg {
+    padding-top: 24px;
+}
+
+.py-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+/* =========================================
+   4. CUSTOM TYPOGRAPHY
+========================================= */
+
+.font-display {
+    font-family: "Fraunces", serif;
+}
+
+.font-title {
+    font-family: "Newsreader", serif;
+}
+
+.font-body {
+    font-family: "Newsreader", serif;
+}
+
+.font-label {
+    font-family: "Fira Code", monospace;
+}
+
+.text-display-lg-mobile {
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.15;
+}
+
+.text-title-md {
+    font-size: 1.125rem;
+    line-height: 1.5;
+}
+
+.text-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+.text-label-sm {
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.text-headline-md {
+    font-size: 1.5rem;
+}
+
+.text-balance {
+    text-wrap: balance;
+}
+
+.text-pretty {
+    text-wrap: pretty;
+}
+
+/* =========================================
+   5. BACKGROUND GLOW
+========================================= */
+
+.romantic-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255, 214, 229, 0.55) 0%,
+            rgba(255, 240, 245, 0.25) 45%,
+            transparent 75%
+        );
+}
+
+/* =========================================
+   6. MAIN LAYOUT
+========================================= */
+
+.stage-3d {
+    perspective: 1400px;
+}
+
+.preserve-3d {
+    transform-style: preserve-3d;
+}
+
+.tilt-card {
+    transform-style: preserve-3d;
+    transition:
+        transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    will-change: transform;
+}
+
+.tilt-depth-sm {
+    transform: translateZ(12px);
+}
+
+.tilt-depth-md {
+    transform: translateZ(22px);
+}
+
+.tilt-depth-lg {
+    transform: translateZ(34px);
+}
+
+/* =========================================
+   7. ENVELOPE
+========================================= */
+
+.envelope-stage {
+    position: relative;
+    width: 100%;
+}
+
+#envelopeTrigger {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    cursor: pointer;
+    outline-offset: 5px;
+}
+
+/* Envelope body */
+
+#envelopeTrigger .preserve-3d {
+    position: relative;
+    z-index: 10;
+
+    background: #FCF1F4;
+    border: 1px solid #DCBFC6;
+    border-radius: 4px;
+
+    box-shadow:
+        0 15px 35px rgba(80, 40, 55, 0.12);
+
+    overflow: hidden;
+}
+
+/* Envelope flap */
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 144px;
+
+    transform-origin: top center;
+
+    transition:
+        transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    backface-visibility: hidden;
+
+    z-index: 10;
+}
+
+/* IMPORTANT: Prevent the black SVG triangle */
+
+.envelope-flap svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.envelope-flap polygon {
+    fill: #FCF1F4 !important;
+    stroke: #DCBFC6 !important;
+    stroke-width: 1;
+}
+
+/* Envelope opening animation */
+
+.envelope-stage[data-state="opening"] .envelope-flap,
+.envelope-stage[data-state="open"] .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+/* Envelope pocket lines */
+
+#envelopeTrigger > .preserve-3d > div > svg {
+    pointer-events: none;
+}
+
+/* Letter peeking from envelope */
+
+.letter-peek {
+    transition:
+        transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+        opacity 350ms ease-out 180ms;
+}
+
+.envelope-stage[data-state="opening"] .letter-peek {
+    transform: translateY(-56px) translateZ(16px);
+    opacity: 1;
+}
+
+/* =========================================
+   8. WAX SEAL
+========================================= */
+
+.wax-seal {
+    position: relative;
+    z-index: 20;
+
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 2px solid #DCBFC6;
+
+    background: #FF9FC4;
+    color: #FFFFFF;
+
+    box-shadow:
+        0 5px 15px rgba(80, 40, 55, 0.18);
+
+    transform: translateZ(34px);
+
+    transition:
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 320ms ease-out;
+}
+
+.envelope-stage[data-state="opening"] .wax-seal,
+.envelope-stage[data-state="open"] .wax-seal {
+    transform:
+        translateZ(56px)
+        scale(1.22)
+        rotate(-12deg);
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   9. TULIPS
+========================================= */
+
+.tulip-sway-a {
+    animation: tulip-sway-a 5.2s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.tulip-sway-b {
+    animation: tulip-sway-b 6.1s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes tulip-sway-a {
+    0%, 100% {
+        transform:
+            translateZ(18px)
+            rotate(-6deg)
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateZ(28px)
+            rotate(3deg)
+            translateY(-6px);
+    }
+}
+
+@keyframes tulip-sway-b {
+    0%, 100% {
+        transform:
+            translateZ(22px)
+            rotate(8deg)
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateZ(32px)
+            rotate(-2deg)
+            translateY(-7px);
+    }
+}
+
+/* =========================================
+   10. FALLING PETALS
+========================================= */
+
+#petalLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.falling-petal {
+    position: absolute;
+    top: -8%;
+
+    animation:
+        petal-fall var(--dur, 9s)
+        linear var(--delay, 0s) infinite;
+
+    will-change: transform, opacity;
+}
+
+@keyframes petal-fall {
+    0% {
+        transform:
+            translate3d(0, -102px, 0)
+            rotateX(0deg)
+            rotateY(0deg)
+            rotateZ(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    50% {
+        transform:
+            translate3d(var(--drift, 28px), 512px, 24px)
+            rotateX(160deg)
+            rotateY(120deg)
+            rotateZ(140deg);
+
+        opacity: 0.85;
+    }
+
+    90% {
+        opacity: 0.75;
+    }
+
+    100% {
+        transform:
+            translate3d(
+                calc(var(--drift, 28px) * -0.6),
+                1126px,
+                0
+            )
+            rotateX(340deg)
+            rotateY(240deg)
+            rotateZ(300deg);
+
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   11. LETTER SHEET
+========================================= */
+
+.letter-sheet {
+    position: relative;
+
+    width: 100%;
+    max-width: 672px;
+
+    background: #FCF1F4;
+
+    border: 1px solid #DCBFC6;
+    border-radius: 4px;
+
+    box-shadow:
+        0 20px 45px rgba(80, 40, 55, 0.15);
+
+    transform-origin: center center;
+
+    transition:
+        transform 680ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 450ms ease-out;
+}
+
+/* Letter hidden state */
+
+.letter-sheet[data-visible="false"] {
+    opacity: 0;
+
+    transform:
+        rotateX(-24deg)
+        translateY(28px)
+        scale(0.94);
+}
+
+/* Letter visible state */
+
+.letter-sheet[data-visible="true"] {
+    opacity: 1;
+
+    transform:
+        rotateX(0deg)
+        translateY(0)
+        scale(1);
+}
+
+/* Letter paragraphs */
+
+.letter-sheet p {
+    color: #1F1A1D;
+}
+
+/* Letter header */
+
+.letter-sheet header {
+    border-bottom: 1px solid #DCBFC6;
+}
+
+/* Letter footer */
+
+.letter-sheet footer {
+    border-top: 1px solid #DCBFC6;
+}
+
+/* =========================================
+   12. LETTER LIGHT SHEEN
+========================================= */
+
+#letterSheen {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(255, 190, 215, 0.24),
+            transparent 45%
+        );
+
+    transition: opacity 250ms ease;
+}
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (min-width: 768px) {
+    .md\:text-display-lg {
+        font-size: 3.5rem;
+        line-height: 1.1;
+    }
+
+    .md\:px-14 {
+        padding-left: 56px;
+        padding-right: 56px;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .px-page-margin {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .py-gutter-xl {
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+
+    .gap-gutter-xl {
+        gap: 32px;
+    }
+
+    .letter-sheet {
+        padding: 32px 24px;
+    }
+
+    #envelopeTrigger {
+        max-width: 360px;
+    }
+
+    .letter-sheet header {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   14. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .envelope-flap,
+    .wax-seal,
+    .letter-peek,
+    .letter-sheet,
+    .tilt-card {
+        transition: none !important;
+    }
+
+    .tulip-sway-a,
+    .tulip-sway-b,
+    .falling-petal {
+        animation: none !important;
+    }
+
+    .falling-petal {
+        display: none !important;
+    }
+}
+
+/* Fix envelope diagonal lines */
+#envelopeTrigger svg line {
+    stroke: #DCBFC6 !important;
+    stroke-width: 1;
+    opacity: 0.65;
+}
+/* =========================================
+   PICTURE INSIDE THE LETTER
+========================================= */
+
+.letter-picture {
+    width: 100%;
+    max-width: 380px;
+    margin: 40px auto 10px;
+    padding: 8px;
+
+    background: #FFFFFF;
+    border: 1px solid #E8CDD5;
+
+    box-shadow: 0 8px 20px rgba(80, 40, 55, 0.12);
+
+    transform: rotate(-2deg);
+    transition: transform 300ms ease;
+}
+
+.letter-picture:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.letter-picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: cover;
+}
